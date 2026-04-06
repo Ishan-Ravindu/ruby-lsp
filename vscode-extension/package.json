@@ -1,0 +1,132 @@
+{
+  "name": "ruby-lsp",
+  "displayName": "Ruby LSP",
+  "description": "Ruby on Rails language support for VS Code, powered by Solargraph (Ruby 2.6.6+)",
+  "version": "1.0.0",
+  "publisher": "ruby-lsp",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ishanshre/ruby-lsp"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters"
+  ],
+  "keywords": ["ruby", "rails", "solargraph", "lsp", "language-server"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "ruby",
+        "aliases": ["Ruby", "ruby"],
+        "extensions": [".rb", ".rake", ".gemspec", ".ru"],
+        "filenames": ["Gemfile", "Gemfile.lock", "Rakefile", "Capfile", "Guardfile"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "configuration": {
+      "title": "Ruby LSP",
+      "properties": {
+        "rubyLsp.serverPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the `ruby-lsp` binary. Leave empty to use the bundled binary."
+        },
+        "rubyLsp.ruby.path": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the `ruby` executable. Leave empty to detect from `PATH`."
+        },
+        "rubyLsp.bundler.enabled": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Use `bundle exec solargraph stdio` instead of the global gem."
+        },
+        "rubyLsp.solargraph.autoInstall": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Automatically install Solargraph if it is not present."
+        },
+        "rubyLsp.solargraph.version": {
+          "type": "string",
+          "default": "0.52.0",
+          "markdownDescription": "Solargraph gem version to install. The default (0.52.0) supports Ruby >= 2.6.6."
+        },
+        "rubyLsp.diagnostics.enabled": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Enable Solargraph diagnostics."
+        },
+        "rubyLsp.formatting.enabled": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Enable formatting on save (requires RuboCop in the bundle or PATH)."
+        },
+        "rubyLsp.log.level": {
+          "type": "string",
+          "enum": ["off", "error", "warn", "info", "debug"],
+          "default": "info",
+          "markdownDescription": "Log level for the ruby-lsp output channel."
+        },
+        "rubyLsp.trace.server": {
+          "type": "string",
+          "enum": ["off", "messages", "verbose"],
+          "default": "off",
+          "markdownDescription": "Trace LSP messages between VS Code and ruby-lsp."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "rubyLsp.restartServer",
+        "title": "Ruby LSP: Restart Server"
+      },
+      {
+        "command": "rubyLsp.showOutput",
+        "title": "Ruby LSP: Show Output Channel"
+      },
+      {
+        "command": "rubyLsp.installSolargraph",
+        "title": "Ruby LSP: Install Solargraph"
+      },
+      {
+        "command": "rubyLsp.serverVersion",
+        "title": "Ruby LSP: Show Server Version"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "rubyLsp.restartServer",     "when": "editorLangId == ruby" },
+        { "command": "rubyLsp.showOutput" },
+        { "command": "rubyLsp.installSolargraph" },
+        { "command": "rubyLsp.serverVersion" }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc --watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package --no-dependencies",
+    "test": "node ./out/test/runTest.js"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "@typescript-eslint/eslint-plugin": "^6.7.0",
+    "@typescript-eslint/parser": "^6.7.0",
+    "eslint": "^8.50.0",
+    "typescript": "^5.2.0",
+    "@vscode/vsce": "^2.21.0"
+  }
+}

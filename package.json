@@ -33,11 +33,6 @@
     "configuration": {
       "title": "Ruby LSP",
       "properties": {
-        "rubyLsp.serverPath": {
-          "type": "string",
-          "default": "",
-          "markdownDescription": "Path to the `ruby-lsp` binary. Leave empty to use the bundled binary."
-        },
         "rubyLsp.ruby.path": {
           "type": "string",
           "default": "",
@@ -48,37 +43,21 @@
           "default": false,
           "markdownDescription": "Use `bundle exec solargraph stdio` instead of the global gem."
         },
-        "rubyLsp.solargraph.autoInstall": {
-          "type": "boolean",
-          "default": true,
-          "markdownDescription": "Automatically install Solargraph if it is not present."
-        },
-        "rubyLsp.solargraph.version": {
-          "type": "string",
-          "default": "0.48.0",
-          "markdownDescription": "Solargraph gem version to install. 0.48.0 is the last version whose dependencies do not pull in `prism`, which requires Ruby >= 2.7. (0.49.0+ resolve rubocop 1.86 → prism on Ruby 2.6.6.)"
-        },
         "rubyLsp.diagnostics.enabled": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Enable Solargraph diagnostics."
+          "markdownDescription": "Enable Solargraph diagnostics (type checking, undefined methods, etc.)."
         },
         "rubyLsp.formatting.enabled": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Enable formatting on save (requires RuboCop in the bundle or PATH)."
-        },
-        "rubyLsp.log.level": {
-          "type": "string",
-          "enum": ["off", "error", "warn", "info", "debug"],
-          "default": "info",
-          "markdownDescription": "Log level for the ruby-lsp output channel."
+          "markdownDescription": "Enable document formatting via RuboCop (requires RuboCop in bundle or PATH)."
         },
         "rubyLsp.trace.server": {
           "type": "string",
           "enum": ["off", "messages", "verbose"],
           "default": "off",
-          "markdownDescription": "Trace LSP messages between VS Code and ruby-lsp."
+          "markdownDescription": "Trace LSP messages between VS Code and Solargraph (for debugging)."
         }
       }
     },
@@ -89,7 +68,7 @@
       },
       {
         "command": "rubyLsp.showOutput",
-        "title": "Ruby LSP: Show Output Channel"
+        "title": "Ruby LSP: Show Output"
       },
       {
         "command": "rubyLsp.installSolargraph",
@@ -99,23 +78,14 @@
         "command": "rubyLsp.serverVersion",
         "title": "Ruby LSP: Show Server Version"
       }
-    ],
-    "menus": {
-      "commandPalette": [
-        { "command": "rubyLsp.restartServer",     "when": "editorLangId == ruby" },
-        { "command": "rubyLsp.showOutput" },
-        { "command": "rubyLsp.installSolargraph" },
-        { "command": "rubyLsp.serverVersion" }
-      ]
-    }
+    ]
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc --watch -p ./",
-    "lint": "eslint src --ext ts",
     "package": "vsce package --no-dependencies",
-    "test": "node ./out/test/runTest.js"
+    "lint": "eslint src --ext ts"
   },
   "dependencies": {
     "vscode-languageclient": "^9.0.1"

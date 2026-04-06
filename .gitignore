@@ -18,3 +18,5 @@ vscode-extension/node_modules/
 .idea/
 *.swp
 *.swo
+
+node_modules

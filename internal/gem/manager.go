@@ -19,11 +19,15 @@ const (
 	// GemName is the rubygems package name.
 	GemName = "solargraph"
 	// TargetVersion is the gem version pinned for Ruby 2.6.6 compatibility.
-	// Solargraph >= 0.52 still supports Ruby 2.6 but 0.51.2 is the last
-	// release before the version series bumped minimum Ruby to 3.0 (0.58+).
-	// 0.52.0 is the safest choice: it keeps Ruby 2.6 support and has many
-	// Rails-specific improvements over 0.51.x.
-	TargetVersion = "0.52.0"
+	//
+	// Dependency chain that breaks on Ruby 2.6.6:
+	//   solargraph ≥ 0.49.0 → rubocop (latest 1.86) → prism ~> 1.7 → Ruby >= 2.7
+	//
+	// 0.48.0 is the last version whose transitive dependencies resolve
+	// without pulling in prism on Ruby 2.6.6. Confirmed working:
+	//   gem install solargraph --version 0.48.0 --conservative --no-document
+	TargetVersion  = "0.48.0"
+	RubocopVersion = "1.50.2" // kept for reference; not needed for 0.48.0
 	// MinRubyVersion is the minimum Ruby version we check for.
 	MinRubyVersion = "2.6.0"
 )
@@ -94,14 +98,23 @@ func (m *GemManager) SolargraphArgs() (string, []string, error) {
 	return sgPath, []string{"stdio"}, nil
 }
 
-// Install installs the target Solargraph version using gem install.
+// Install installs Solargraph 0.48.0 for Ruby 2.6.6.
+//
+// solargraph 0.48.0 is the last version whose full transitive dependency graph
+// resolves without pulling in `prism` (which requires Ruby >= 2.7).
+// --conservative prevents RubyGems from upgrading already-installed gems to
+// versions that would introduce the prism dependency.
 func (m *GemManager) Install() error {
 	if m.GemPath == "" {
 		return errors.New("gem executable not found in PATH")
 	}
-	fmt.Fprintf(os.Stderr, "[ruby-lsp] installing solargraph %s …\n", TargetVersion)
-	cmd := exec.Command(m.GemPath, "install", GemName, "--version", TargetVersion, "--no-document")
-	cmd.Stdout = os.Stderr // progress to stderr
+	fmt.Fprintf(os.Stderr, "[ruby-lsp] installing solargraph %s (Ruby 2.6.6 compatible) …\n", TargetVersion)
+	cmd := exec.Command(m.GemPath, "install", GemName,
+		"--version", TargetVersion,
+		"--conservative",
+		"--no-document",
+	)
+	cmd.Stdout = os.Stderr
 	cmd.Stderr = os.Stderr
 	return cmd.Run()
 }
@@ -131,7 +144,7 @@ func (m *GemManager) EnsureInstalled() error {
 	if ver == "" {
 		return m.Install()
 	}
-	if !versionAtLeast(ver, "0.49.0") {
+	if !versionAtLeast(ver, "0.48.0") {
 		fmt.Fprintf(os.Stderr,
 			"[ruby-lsp] solargraph %s is too old; installing %s\n", ver, TargetVersion)
 		return m.Install()

@@ -229,7 +229,7 @@ func (p *Proxy) patchSgToEditor(body []byte) []byte {
 	// Inject serverInfo.
 	serverInfo := map[string]string{
 		"name":    "ruby-lsp (Solargraph)",
-		"version": "1.0.0+solargraph-0.52",
+		"version": "1.0.0+solargraph-0.48",
 	}
 	infoBytes, _ := json.Marshal(serverInfo)
 	result["serverInfo"] = json.RawMessage(infoBytes)

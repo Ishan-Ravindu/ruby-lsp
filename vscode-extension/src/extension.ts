@@ -27,7 +27,7 @@ import {
 
 const EXTENSION_ID = "rubyLsp";
 const CLIENT_NAME = "Ruby LSP";
-const SOLARGRAPH_TARGET_VERSION = "0.52.0";
+const SOLARGRAPH_TARGET_VERSION = "0.48.0";
 
 // ─── Module state ────────────────────────────────────────────────────────────
 

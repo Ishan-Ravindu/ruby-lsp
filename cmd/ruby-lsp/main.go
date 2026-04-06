@@ -86,10 +86,12 @@ func main() {
 			log.Printf("[ruby-lsp] prerequisite check failed: %v", err)
 			gem.DiagnoseInstall(mgr)
 			fmt.Fprintf(os.Stderr,
-				"\nruby-lsp requires Solargraph %s for Ruby 2.6.6 support.\n"+
-					"Install it with:  gem install solargraph --version %s\n"+
-					"Or add to Gemfile: gem 'solargraph', '~> %s'\n\n",
-				gem.TargetVersion, gem.TargetVersion, gem.TargetVersion)
+				"\nruby-lsp requires Solargraph %s for Ruby 2.6.6 support.\n\n"+
+					"NOTE: install rubocop first to avoid the prism/Ruby 2.7 conflict:\n"+
+					"  gem install rubocop --version %s --no-document\n"+
+					"  gem install solargraph --version %s --conservative --no-document\n\n"+
+					"Or run:  ruby-lsp --install  to do this automatically.\n\n",
+				gem.TargetVersion, gem.RubocopVersion, gem.TargetVersion)
 			os.Exit(1)
 		}
 	}
